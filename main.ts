@@ -1,16 +1,12 @@
-// Entry for make.fun bounty u-crisp-walrus-32-your-houseplant-writes-your-8bce241f, entered as @0xzan.
+// Houseplant review entry, rebuilt in main session 23 Dec 2026.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-const ENTRY = "Review: watering erratic, light placement optimistic, absences unapproved; two yellow leaves filed as evidence. Rating: needs improvement, still rooting for you.";
-const MAX = 200;
-function validate(s: string): string {
-  if (!s.trim()) throw new Error("empty entry");
-  if (s.length > MAX) throw new Error(`entry is ${s.length} chars, limit ${MAX}`);
-  return s;
-}
-const entry = validate(ENTRY);
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), entry + "\n", "utf8");
-console.log(entry);
-console.log(`(${entry.length}/${MAX} chars)`);
+const review = [
+  "Performance review: watering erratic, sunlight optimistic, holidays unapproved.",
+  "Two yellow leaves attached as evidence. Rating: needs improvement. Still rooting for you.",
+].join(" ");
+if (review.length > 200) throw new Error("too long");
+const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(out, { recursive: true });
+writeFileSync(join(out, "entry.txt"), review + "\n");
+console.log(review);
